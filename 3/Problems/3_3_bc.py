@@ -35,7 +35,7 @@ def generateData(r, thk, sep, xoff, n):
     return x, y
 
 
-def pocket(x, y, maxIt = 100000):
+def pocket(x, y, maxIt = 10000):
 
     x = np.hstack((np.ones((x.shape[0], 1)), x))
     w = np.zeros(x.shape[1])
@@ -82,8 +82,12 @@ def plotResults(x, y, wP, Ein, t):
     sns.set_style('darkgrid')
 
     plt.subplot(1, 2, 1)
-    plt.scatter(x[y == 1][:, 0], x[y == 1][:, 1], marker = '+', color = 'blue', label = '+1')
-    plt.scatter(x[y == -1][:, 0], x[y == -1][:, 1], marker = '_', color = 'red', label = '-1')
+    sns.scatterplot(
+        x = x[:, 0], y = x[:, 1], hue = y, style = y,
+        palette = {1: 'dodgerblue', -1: 'crimson'},
+        markers = {1: 'o', -1: 'X'}, s = 100, edgecolor = 'w', linewidth = 1.5
+    )
+
 
     xVals = np.linspace(np.min(x[:, 0]), np.max(x[:, 0]), 500)
     plt.plot(xVals, -(wP[0] + (xVals * wP[1])) / wP[2], color = 'black', label = 'Pocket')
@@ -115,3 +119,6 @@ def main() -> None:
     plotResults(x, y, wP, Ein, t)
 
 if __name__ == '__main__': main()
+
+
+

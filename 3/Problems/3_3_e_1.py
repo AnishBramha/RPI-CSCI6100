@@ -109,8 +109,11 @@ def plotResults(x, y, wP, Ein, t, deg):
     sns.set_style('darkgrid')
 
     plt.subplot(1, 2, 1)
-    plt.scatter(x[y == 1][:, 0], x[y == 1][:, 1], marker = '+', color = 'blue', label = '+1')
-    plt.scatter(x[y == -1][:, 0], x[y == -1][:, 1], marker = '_', color = 'red', label = '-1')
+    sns.scatterplot(
+        x = x[:, 0], y = x[:, 1], hue = y, style = y,
+        palette = {1: 'dodgerblue', -1: 'crimson'},
+        markers = {1: 'o', -1: 'X'}, s = 100, edgecolor = 'w', linewidth = 1.5
+    )
 
     xx, yy = np.meshgrid(np.linspace(np.min(x[:, 0]) - 1, np.max(x[:, 0]) + 1, 1000),
                          np.linspace(np.min(x[:, 1]) - 1, np.max(x[:, 1]) + 1, 1000))
@@ -121,7 +124,7 @@ def plotResults(x, y, wP, Ein, t, deg):
     z = np.sign(GRID @ wP)
     z = z.reshape(xx.shape)
 
-    plt.contour(xx, yy, z, levels = [0], colors = 'black')
+    plt.contour(xx, yy, z, levels = [0], colors = 'purple')
 
     plt.title(f'Pocket Algorithm with degree {deg} feature transform')
     plt.xlabel('x')
@@ -131,7 +134,7 @@ def plotResults(x, y, wP, Ein, t, deg):
     plt.grid(True)
 
     plt.subplot(1, 2, 2)
-    plt.plot(t, Ein, color = 'blue', label = 'Ein')
+    plt.plot(t, Ein, color = 'magenta', label = 'Ein')
     plt.legend()
     plt.xlabel('Iterations (t)')
     plt.ylabel('In-sample Error')
@@ -144,9 +147,13 @@ def plotResults(x, y, wP, Ein, t, deg):
 
 def main() -> None:
     
-    x, y = generateData(r = 10, thk = 5, sep = -5, xoff = 5, n = 1000)
+    x, y = generateData(r = 10, thk = 5, sep = -3, xoff = 5, n = 1000)
     wP, Ein, t = pocket(x, y, 3)
 
     plotResults(x, y, wP, Ein, t, 3)
 
 if __name__ == '__main__': main()
+
+
+
+

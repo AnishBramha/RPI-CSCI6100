@@ -26,7 +26,7 @@ def pocket(x, y, T):
 
     x = np.hstack([np.ones((x.shape[0], 1)), x])
 
-    N, d = x.shape
+    _, d = x.shape
 
     w = np.zeros(d)
     w_star = w.copy()
@@ -35,7 +35,7 @@ def pocket(x, y, T):
 
     errors = [minError]
 
-    for t in range(1, T):
+    for _ in range(1, T):
 
         misclassified = np.where(np.sign(x @ w) != y)[0]
 
@@ -89,6 +89,7 @@ def plotResults(eIn, avgEIn, eOut):
 
     plt.figure(figsize = (15, 5))
 
+    # Plot 1: Average in-sample error
     plt.subplot(1, 3, 1)
     plt.plot(avgEIn, color = 'orange')
     plt.title('Average $E_{in}$ Learning Curve')
@@ -122,3 +123,5 @@ def main() -> None:
 
 
 if __name__ == '__main__': main()
+
+

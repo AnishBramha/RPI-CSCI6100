@@ -67,13 +67,16 @@ def plotResults(x, y, wPLA, wLR):
     plt.figure(figsize = (10, 8))
     sns.set_style('darkgrid')
 
-    plt.scatter(x[y == 1][:, 0], x[y == 1][:, 1], marker = '+', color = 'blue', label = '+1')
-    plt.scatter(x[y == -1][:, 0], x[y == -1][:, 1], marker = '_', color = 'red', label = '-1')
+    sns.scatterplot(
+        x = x[:, 0], y = x[:, 1], hue = y, style = y,
+        palette = {1: 'dodgerblue', -1: 'crimson'},
+        markers = {1: 'o', -1: 'X'}, s = 100, edgecolor = 'w', linewidth = 1.5
+    )
 
     xVals = np.linspace(np.min(x[:, 0]), np.max(x[:, 0]), 500)
 
-    plt.plot(xVals, -1 * (wPLA[0] + (wPLA[1] * xVals)) / wPLA[2], color = 'black', label = 'Perceptron')
-    plt.plot(xVals, -1 * (wLR[0] + (wLR[1] * xVals)) / wLR[2], color = 'green', label = 'Linear Regression')
+    plt.plot(xVals, -1 * (wPLA[0] + (wPLA[1] * xVals)) / wPLA[2], color = 'purple', label = 'Perceptron')
+    plt.plot(xVals, -1 * (wLR[0] + (wLR[1] * xVals)) / wLR[2], color = 'magenta', label = 'Linear Regression')
 
     plt.title('Perceptron versus Linear Regression')
     plt.xlabel('x')
@@ -87,10 +90,14 @@ def plotResults(x, y, wPLA, wLR):
 
 def main() -> None:
     
-    x, y = generateData(r = 10, thk = 5, sep = 1, xoff = 5, n = 2500)
+    x, y = generateData(r = 10, thk = 5, sep = 1, xoff = 6, n = 2000)
     wPLA = perceptron(x, y)
     wLR = linearRegression(x, y)
 
     plotResults(x, y, wPLA, wLR)
 
 if __name__ == '__main__': main()
+
+
+
+

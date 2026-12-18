@@ -75,11 +75,14 @@ def plotResults(x, y, w, deg):
     plt.figure(figsize = (10, 8))
     sns.set_style('darkgrid')
 
-    plt.scatter(x[y == 1][:, 0], x[y == 1][:, 1], marker = '+', color = 'blue', label = '+1')
-    plt.scatter(x[y == -1][:, 0], x[y == -1][:, 1], marker = '_', color = 'red', label = '-1')
+    sns.scatterplot(
+        x = x[:, 0], y = x[:, 1], hue = y, style = y,
+        palette = {1: 'dodgerblue', -1: 'crimson'},
+        markers = {1: 'o', -1: 'X'}, s = 100, edgecolor = 'w', linewidth = 1.5
+    )
 
-    xx, yy = np.meshgrid(np.linspace(np.min(x[:, 0]) - 1, np.max(x[:, 0]) + 1, 10000),
-                         np.linspace(np.min(x[:, 1]) - 1, np.max(x[:, 1]) + 1, 10000))
+    xx, yy = np.meshgrid(np.linspace(np.min(x[:, 0]) - 1, np.max(x[:, 0]) + 1, 1000),
+                         np.linspace(np.min(x[:, 1]) - 1, np.max(x[:, 1]) + 1, 1000))
     
     grid = np.c_[xx.ravel(), yy.ravel()]
     GRID = polynomialFeatureTransform(grid, deg)
@@ -87,7 +90,7 @@ def plotResults(x, y, w, deg):
     z = np.sign(GRID @ w)
     z = z.reshape(xx.shape)
 
-    plt.contour(xx, yy, z, levels = [0], colors = 'black')
+    plt.contour(xx, yy, z, levels = [0], colors = 'purple')
 
     plt.title(f'Linear Regression with degree {deg} feature transform')
     plt.xlabel('x')
